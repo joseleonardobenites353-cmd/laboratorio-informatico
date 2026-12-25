@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Informática</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="logo"></div>
+        <h1>Laboratorio de Informática</h1>
+        <p>Explora, aprende y crea con la tecnología</p>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="tarjeta bienvenida">
+            <span class="etiqueta">BIENVENIDOS</span>
+            <h2>¡Conoce nuestro laboratorio!</h2>
+
+            <img
+                src="media/fotografia.jpg"
+                alt="Laboratorio de informática"
+                class="imagen-principal"
+            >
+
+            <p>
+                Te invitamos a conocer nuestro espacio de aprendizaje,
+                descubrir nuevas herramientas tecnológicas y desarrollar
+                tus habilidades digitales.
+            </p>
+        </section>
+
+        <section class="tarjeta tarjeta-audio">
+            <span class="etiqueta">MENSAJE DE BIENVENIDA</span>
+            <h2> Escucha nuestro mensaje</h2>
+
+            <p>
+                Reproduce el audio y sigue la narración mediante los subtítulos.
+            </p>
+
+            <audio id="audioBienvenida" controls preload="metadata">
+                <source src="media/saludo.mp3" type="audio/mpeg">
+                Tu navegador no admite audio.
+            </audio>
+
+            <div class="subtitulos subtitulos-audio"
+                 id="textoAudio"
+                 aria-live="polite">
+                Los subtítulos aparecerán aquí.
+            </div>
+        </section>
+
+        <section class="tarjeta tarjeta-video">
+            <span class="etiqueta">CLASE PRÁCTICA</span>
+            <h2> Cómo crear una carpeta</h2>
+
+            <p>
+                Observa el video y aprende paso a paso cómo crear
+                una carpeta en el escritorio.
+            </p>
+
+            <video id="videoDemo" controls preload="metadata">
+                <source src="media/demo.mp4" type="video/mp4">
+                Tu navegador no admite video.
+            </video>
+
+            <div class="subtitulos subtitulos-video"
+                 id="subtitulosVideo"
+                 aria-live="polite">
+                Los subtítulos del video aparecerán aquí.
+            </div>
+
+            <div class="pasos">
+                <h3>📌 Pasos de la demostración</h3>
+                <ol>
+                    <li>Haz clic derecho en un espacio vacío del escritorio.</li>
+                    <li>Espera a que aparezca el menú de opciones.</li>
+                    <li>Selecciona la opción Nuevo.</li>
+                    <li>Haz clic en Carpeta.</li>
+                    <li>Escribe el nombre que deseas.</li>
+                    <li>Presiona Enter para guardar el nombre.</li>
+                </ol>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="pie-pagina">
+        <h3> Laboratorio de Informática</h3>
+        <p>Aprendiendo hoy para crear el futuro.</p>
+        <p>© 2026 - Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        // =========================================
+        // SUBTÍTULOS DEL AUDIO DE BIENVENIDA
+        // Duración aproximada: 15 segundos
+ const audioBienvenida = document.getElementById("audioBienvenida");
+const textoAudio = document.getElementById("textoAudio");
+
+const subtitulosAudio = [
+    { inicio: 0.5, fin: 3.5, texto: "Hola y bienvenidos a nuestro laboratorio de informática." },
+    { inicio: 3.5, fin: 8, texto: "Aquí aprendemos sobre tecnología, programación y diseño web." },
+    { inicio: 8, fin: 13, texto: "Los invitamos a conocer nuestros equipos y descubrir todo lo que podemos crear." },
+    { inicio: 13, fin: 15.56, texto: "Muchas gracias por su visita." }
+];
+
+function mostrarSubtitulos() {
+    const tiempo = audioBienvenida.currentTime;
+
+    const fraseActual = subtitulosAudio.find(
+        frase => tiempo >= frase.inicio && tiempo < frase.fin
+    );
+
+    textoAudio.textContent = fraseActual ? fraseActual.texto : "";
+}
+
+audioBienvenida.addEventListener("timeupdate", mostrarSubtitulos);
+audioBienvenida.addEventListener("seeked", mostrarSubtitulos);
+audioBienvenida.addEventListener("ended", () => {
+    textoAudio.textContent = "¡Gracias por visitarnos!";
+});
+        // =========================================
+        // SUBTÍTULOS DEL VIDEO
+        // Duración aproximada: 21 segundos
+        // =========================================
+
+        const video = document.getElementById("videoDemo");
+        const cajaVideo = document.getElementById("subtitulosVideo");
+
+        const subtitulosVideo = [
+            {
+                inicio: 0,
+                fin: 2.5,
+                texto: "Para crear una carpeta,"
+            },
+            {
+                inicio: 2.5,
+                fin: 5,
+                texto: "primero hacemos clic derecho en un espacio vacío del escritorio."
+            },
+            {
+                inicio: 5,
+                fin: 7,
+                texto: "Aparecerá un menú de opciones."
+            },
+            {
+                inicio: 7,
+                fin: 9,
+                texto: "Seleccionamos la opción Nuevo."
+            },
+            {
+                inicio: 9,
+                fin: 11,
+                texto: "Después hacemos clic en Carpeta."
+            },
+            {
+                inicio: 11,
+                fin: 14,
+                texto: "Automáticamente aparecerá una nueva carpeta en el escritorio."
+            },
+            {
+                inicio: 14,
+                fin: 16.5,
+                texto: "Finalmente colocamos el nombre que deseamos."
+            },
+            {
+                inicio: 16.5,
+                fin: 19,
+                texto: "En este caso será Media y damos Enter."
+            },
+            {
+                inicio: 19,
+                fin: 21,
+                texto: "De este modo podemos crear una carpeta."
+            }
+        ];
+
+        function actualizarSubtitulosVideo() {
+            const tiempo = video.currentTime;
+
+            const frase = subtitulosVideo.find(item =>
+                tiempo >= item.inicio && tiempo < item.fin
+            );
+
+            cajaVideo.textContent = frase ? frase.texto : "";
+        }
+
+        video.addEventListener("timeupdate", actualizarSubtitulosVideo);
+        video.addEventListener("seeked", actualizarSubtitulosVideo);
+        video.addEventListener("play", actualizarSubtitulosVideo);
+        video.addEventListener("pause", actualizarSubtitulosVideo);
+
+        video.addEventListener("ended", function() {
+            cajaVideo.textContent =
+                "¡Fin de la demostración! Gracias por aprender.";
+        });
+
+    </script>
+
+</body>
+</html>
+
